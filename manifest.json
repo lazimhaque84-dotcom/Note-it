@@ -1,0 +1,18 @@
+{
+  "name": "Note IT",
+  "short_name": "Note IT",
+  "description": "Minimalist daily notes for meetings, tasks, and personal thoughts.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F2F2EF",
+  "theme_color": "#F2F2EF",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
