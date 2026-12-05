@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F2F2EF" id="theme-color-meta" />
+  <title>Note IT</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Oswald:wght@600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F2F2EF;
+      --surface: #FFFFFF;
+      --surface-alt: #E7E7E2;
+      --ink: #1A1A1A;
+      --muted: #75756E;
+      --border: #D2D2CC;
+      --accent: #FF4F17;
+      --accent-text: #FFFFFF;
+      --done-bg: #1A1A1A;
+      --done-text: #F2F2EF;
+    }
+
+    body.dark {
+      --bg: #111111;
+      --surface: #1A1A1A;
+      --surface-alt: #242422;
+      --ink: #F2F2EF;
+      --muted: #9A9A92;
+      --border: #2E2E2B;
+      --accent: #FF4F17;
+      --accent-text: #FFFFFF;
+      --done-bg: #F2F2EF;
+      --done-text: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      padding: 20px 18px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--ink);
+      position: relative;
+      border-radius: 4px;
+    }
+
+    .brand-icon::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 11px;
+      height: 11px;
+      background: var(--accent);
+      border-top-right-radius: 4px;
+    }
+
+    .brand-icon::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      width: 10px;
+      height: 10px;
+      background: var(--bg);
+    }
+
+    .brand-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 26px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Home View */
+    .date-banner {
+      margin-bottom: 22px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .date-banner-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .date-banner-big {
+      font-family: 'Oswald', sans-serif;
+      font-size: 36px;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .date-banner-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+
+    .segments {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .segment-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+
+    .segment-card:active {
+      transform: scale(0.985);
+      border-color: var(--accent);
+    }
+
+    .segment-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .segment-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .segment-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .segment-arrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-alt);
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Editor View */
+    .hidden {
+      display: none !important;
+    }
+
+    .editor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .back-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .editor-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 0;
+    }
+
+    /* Date Bar */
+    .date-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    .date-nav-btn {
+      background: var(--surface-alt);
+      border: none;
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .date-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    .today-btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Past Dates History Pills */
+    .history-wrap {
+      margin-bottom: 14px;
+    }
+
+    .history-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .history-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .history-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .history-pill {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .history-pill.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* Toolbar on top of text box */
+    .note-box-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 10px;
+      background: var(--surface-alt);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .tool-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 9px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .tool-btn:active {
+      transform: scale(0.96);
+    }
+
+    .tool-btn .icon {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .tool-btn.completed-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .note-textarea {
+      flex: 1;
+      min-height: 320px;
+      width: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 16px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .note-textarea.is-completed {
+      opacity: 0.7;
+    }
+
+    .note-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .status-badge.done {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: var(--bg);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Brand Bar -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon"></div>
+        <div class="brand-title">Note IT</div>
+      </div>
+      <button class="theme-btn" id="themeToggle">DARK</button>
+    </div>
+
+    <!-- HOME VIEW -->
+    <div id="homeView">
+      <div class="date-banner">
+        <div>
+          <div class="date-banner-label">Today</div>
+          <div class="date-banner-big" id="homeDateDisplay">--</div>
+        </div>
+        <div class="date-banner-dot"></div>
+      </div>
+
+      <div class="segments">
+        <div class="segment-card" onclick="openSegment('meeting', 'Meeting Notes')">
+          <div>
+            <div class="segment-num">01</div>
+            <h2 class="segment-name">Meeting Notes</h2>
+            <div class="segment-meta" id="meta-meeting">0 saved days</div>
+          </div>
+          <div class="segment-arrow">→</div>
+        </div>
+
+        <div class="segment-card" onclick="openSegment('daily', 'Daily Task')">
+          <div>
+            <div class="segment-num">02</div>
+            <h2 class="segment-name">Daily Task</h2>
+            <div class="segment-meta" id="meta-daily">0 saved days</div>
+          </div>
+          <div class="segment-arrow">→</div>
+        </div>
+
+        <div class="segment-card" onclick="openSegment('personal', 'Personal Notes')">
+          <div>
+            <div class="segment-num">03</div>
+            <h2 class="segment-name">Personal Notes</h2>
+            <div class="segment-meta" id="meta-personal">0 saved days</div>
+          </div>
+          <div class="segment-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDITOR VIEW -->
+    <div id="editorView" class="hidden">
+      <div class="editor-header">
+        <button class="back-btn" onclick="goHome()">← HOME</button>
+        <h2 class="editor-title" id="editorTitle">Meeting Notes</h2>
+      </div>
+
+      <div class="date-bar">
+        <button class="date-nav-btn" onclick="shiftDate(-1)">‹</button>
+        <input type="date" id="datePicker" class="date-input" />
+        <button class="date-nav-btn" onclick="shiftDate(1)">›</button>
+        <button class="today-btn" onclick="goToToday()">TODAY</button>
+      </div>
+
+      <div class="history-wrap" id="historyWrap">
+        <div class="history-label">Saved Dates</div>
+        <div class="history-strip" id="historyStrip"></div>
+      </div>
+
+      <div class="note-box-wrapper">
+        <!-- Toolbar on top of text box -->
+        <div class="toolbar">
+          <button class="tool-btn" onclick="jumpNextLine()" title="Start Next Line">
+            <span class="icon">↵</span>
+            <span>NEXT LINE</span>
+          </button>
+          <button class="tool-btn" id="completeBtn" onclick="toggleCompleted()" title="Mark Completed">
+            <span class="icon">✓</span>
+            <span id="completeBtnText">DONE</span>
+          </button>
+          <button class="tool-btn" onclick="copyNote()" title="Copy Note">
+            <span class="icon">❐</span>
+            <span>COPY</span>
+          </button>
+          <button class="tool-btn" onclick="shareNote()" title="Share Note">
+            <span class="icon">↗</span>
+            <span>SHARE</span>
+          </button>
+        </div>
+
+        <textarea
+          id="noteInput"
+          class="note-textarea"
+          placeholder="Tap here to start taking notes..."
+        ></textarea>
+
+        <div class="note-footer">
+          <span id="saveStatus">Auto-saved</span>
+          <span id="statusBadge" class="status-badge">IN PROGRESS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'note_it_storage_v1';
+    const THEME_KEY = 'note_it_theme_v1';
+
+    let currentSegment = null;
+    let currentDate = getLocalToday();
+
+    // Load all saved data
+    function getAllData() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAllData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    // Local YYYY-MM-DD (avoids timezone shift)
+    function getLocalToday() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDisplayDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('en-US', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+    }
+
+    // Theme handling
+    function initTheme() {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === 'dark') {
+        document.body.classList.add('dark');
+        document.getElementById('themeToggle').textContent = 'LIGHT';
+        document.getElementById('theme-color-meta').setAttribute('content', '#111111');
+      }
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      document.getElementById('themeToggle').textContent = isDark ? 'LIGHT' : 'DARK';
+      document.getElementById('theme-color-meta').setAttribute('content', isDark ? '#111111' : '#F2F2EF');
+    });
+
+    // Update Home Screen info
+    function updateHomeMeta() {
+      document.getElementById('homeDateDisplay').textContent = formatDisplayDate(getLocalToday());
+      const data = getAllData();
+      ['meeting', 'daily', 'personal'].forEach(seg => {
+        const entries = data[seg] || {};
+        const validDays = Object.keys(entries).filter(d => (entries[d].text || '').trim().length > 0);
+        const todayHasNote = entries[getLocalToday()] && entries[getLocalToday()].text.trim().length > 0;
+        const statusText = todayHasNote ? ' • Updated today' : '';
+        document.getElementById(`meta-${seg}`).textContent = `${validDays.length} saved day${validDays.length === 1 ? '' : 's'}${statusText}`;
+      });
+    }
+
+    // Navigation
+    function openSegment(segId, title) {
+      currentSegment = segId;
+      currentDate = getLocalToday();
+      document.getElementById('editorTitle').textContent = title;
+      document.getElementById('datePicker').value = currentDate;
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('editorView').classList.remove('hidden');
+      loadNoteForDate();
+      renderHistoryPills();
+    }
+
+    function goHome() {
+      currentSegment = null;
+      document.getElementById('editorView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      updateHomeMeta();
+    }
+
+    // Date controls
+    document.getElementById('datePicker').addEventListener('change', (e) => {
+      if (e.target.value) {
+        currentDate = e.target.value;
+        loadNoteForDate();
+        renderHistoryPills();
+      }
+    });
+
+    function shiftDate(days) {
+      const [y, m, d] = currentDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + days);
+      const ny = dt.getFullYear();
+      const nm = String(dt.getMonth() + 1).padStart(2, '0');
+      const nd = String(dt.getDate()).padStart(2, '0');
+      currentDate = `${ny}-${nm}-${nd}`;
+      document.getElementById('datePicker').value = currentDate;
+      loadNoteForDate();
+      renderHistoryPills();
+    }
+
+    function goToToday() {
+      currentDate = getLocalToday();
+      document.getElementById('datePicker').value = currentDate;
+      loadNoteForDate();
+      renderHistoryPills();
+    }
+
+    // Load & Save Notes
+    function loadNoteForDate() {
+      const data = getAllData();
+      const entry = (data[currentSegment] && data[currentSegment][currentDate]) || { text: '', completed: false };
+      const textarea = document.getElementById('noteInput');
+      textarea.value = entry.text || '';
+      updateCompletedUI(!!entry.completed);
+    }
+
+    function saveCurrentNote() {
+      if (!currentSegment) return;
+      const data = getAllData();
+      if (!data[currentSegment]) data[currentSegment] = {};
+      const prev = data[currentSegment][currentDate] || { text: '', completed: false };
+      data[currentSegment][currentDate] = {
+        text: document.getElementById('noteInput').value,
+        completed: prev.completed
+      };
+      saveAllData(data);
+      document.getElementById('saveStatus').textContent = 'Saved just now';
+      renderHistoryPills();
+    }
+
+    document.getElementById('noteInput').addEventListener('input', saveCurrentNote);
+
+    // Past dates pills
+    function renderHistoryPills() {
+      const data = getAllData();
+      const entries = data[currentSegment] || {};
+      const dates = Object.keys(entries)
+        .filter(d => (entries[d].text || '').trim().length > 0)
+        .sort()
+        .reverse();
+
+      const wrap = document.getElementById('historyWrap');
+      const strip = document.getElementById('historyStrip');
+      strip.innerHTML = '';
+
+      if (dates.length === 0) {
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      dates.forEach(d => {
+        const btn = document.createElement('button');
+        btn.className = 'history-pill' + (d === currentDate ? ' active' : '');
+        const check = entries[d].completed ? '✓ ' : '';
+        btn.textContent = `${check}${d}`;
+        btn.onclick = () => {
+          currentDate = d;
+          document.getElementById('datePicker').value = currentDate;
+          loadNoteForDate();
+          renderHistoryPills();
+        };
+        strip.appendChild(btn);
+      });
+    }
+
+    // Toolbar Actions
+    function jumpNextLine() {
+      const textarea = document.getElementById('noteInput');
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const val = textarea.value;
+
+      // Insert a new line at cursor (or at end if unfocused)
+      const insertPos = typeof start === 'number' ? start : val.length;
+      textarea.value = val.slice(0, insertPos) + '\n' + val.slice(end);
+      textarea.focus();
+      textarea.setSelectionRange(insertPos + 1, insertPos + 1);
+      saveCurrentNote();
+    }
+
+    function toggleCompleted() {
+      const data = getAllData();
+      if (!data[currentSegment]) data[currentSegment] = {};
+      const prev = data[currentSegment][currentDate] || { text: document.getElementById('noteInput').value, completed: false };
+      prev.completed = !prev.completed;
+      data[currentSegment][currentDate] = prev;
+      saveAllData(data);
+      updateCompletedUI(prev.completed);
+      renderHistoryPills();
+      showToast(prev.completed ? 'Marked as Completed' : 'Marked as In Progress');
+    }
+
+    function updateCompletedUI(isDone) {
+      const btn = document.getElementById('completeBtn');
+      const badge = document.getElementById('statusBadge');
+      const textarea = document.getElementById('noteInput');
+
+      if (isDone) {
+        btn.classList.add('completed-active');
+        badge.classList.add('done');
+        badge.textContent = 'COMPLETED';
+        textarea.classList.add('is-completed');
+      } else {
+        btn.classList.remove('completed-active');
+        badge.classList.remove('done');
+        badge.textContent = 'IN PROGRESS';
+        textarea.classList.remove('is-completed');
+      }
+    }
+
+    async function copyNote() {
+      const text = document.getElementById('noteInput').value.trim();
+      if (!text) {
+        showToast('Nothing to copy yet');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Copied to clipboard');
+      } catch {
+        const textarea = document.getElementById('noteInput');
+        textarea.select();
+        document.execCommand('copy');
+        showToast('Copied to clipboard');
+      }
+    }
+
+    async function shareNote() {
+      const text = document.getElementById('noteInput').value.trim();
+      const title = `${document.getElementById('editorTitle').textContent} (${currentDate})`;
+      if (!text) {
+        showToast('Nothing to share yet');
+        return;
+      }
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text: `${title}\n\n${text}` });
+        } catch (e) {}
+      } else {
+        await copyNote();
+        showToast('Copied (Share not supported here)');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    // Register Offline Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    initTheme();
+    updateHomeMeta();
+  </script>
+</body>
+</html>
